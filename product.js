@@ -145,7 +145,7 @@ document.getElementById('app').innerHTML = `
     <div class="faq" style="margin-top:20px">
       <h3 class="edu-h">More questions</h3>
       <details><summary>How fast does a strip melt?</summary><p>Usually in under 30 seconds on your tongue.</p></details>
-      <details><summary>What does it taste like?</summary><p>[Describe the flavor of ${p.name} strips.]</p></details>
+      <details><summary>What does it taste like?</summary><p>Each formula is flavoured and sweetened to cover the natural bitterness of its active ingredients. [Name the flavour of ${p.name} strips.]</p></details>
       <details><summary>Is it vegan and sugar-free?</summary><p>Every strip is sugar-free. [Confirm vegan status of each formula with your manufacturer.]</p></details>
       <details><summary>How long does a box last?</summary><p>Each box has 30 strips, about a month at one a day.</p></details>
     </div>
