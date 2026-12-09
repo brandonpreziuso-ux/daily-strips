@@ -199,8 +199,9 @@ document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a
 
 
 // sticker pattern behind every page (replaces the plain beige), under a soft cream wash so it stays calm; content sits on cream panels in styles.css
-// variety pack: one box each of these three; gift text is a placeholder until the gift is chosen
-const VARIETY = { name: 'Variety Pack', page: '#EAE3FF', keys: ['energy', 'sleep', 'health'], gift: 'Daily Strips travel tin' };
+// variety pack: one box of every product; the free gift (also on the 3-box tier) is the sticker-art travel tin
+const GIFT = 'a pocket travel tin covered in our sticker art';
+const VARIETY = { name: 'Variety Pack', page: '#EAE3FF', keys: ['energy', 'sleep', 'health', 'beauty'], gift: GIFT };
 
 // tile that repeats with no seams: grid spacing divides W x H exactly and edge stickers are drawn again on the opposite side
 function stickerTile(k, W = 300, H = 210) {

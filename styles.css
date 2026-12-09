@@ -366,7 +366,7 @@ html, body { overflow-x:clip; } /* stray floating art never makes the page wobbl
 
 /* variety pack */
 .vp-slide .vp-boxes { display:flex; align-items:flex-end; justify-content:center; gap:4px; margin-top:auto; padding-bottom:12px; }
-.vp-slide .vp-boxes > :nth-child(2) { transform:translateY(-14px) scale(1.08); z-index:1; }
+.vp-slide .vp-boxes { gap:0; } .vp-slide .vp-boxes > * { margin:0 -6px; } .vp-slide .vp-boxes > :nth-child(2), .vp-slide .vp-boxes > :nth-child(3) { transform:translateY(-14px); z-index:1; }
 .vp-list { display:grid; gap:10px; margin:18px 0; }
 .vp-item { display:flex; align-items:center; gap:12px; border:2.5px solid var(--ink); border-radius:18px; padding:8px 14px 8px 8px; background:radial-gradient(circle at 10% 50%, #fff 0, var(--pg) 80%); box-shadow:0 4px 0 var(--ink); transition:transform .15s; }
 .vp-item:hover { transform:translateY(-2px); }
@@ -388,7 +388,7 @@ nav ul a:hover, nav ul a.on { background:var(--tc); color:#fff; transform:transl
 nav ul a.on::before, nav ul a:hover::before { background:#fff; }
 nav a[href="energy.html"] { --tc:#FF5A1F; } nav a[href="sleep.html"] { --tc:#2C18D2; } nav a[href="health.html"] { --tc:#00B3A4; } nav a[href="beauty.html"] { --tc:#FF4F8B; }
 nav a[href="variety.html"] { --tc:#6B4BFF; }
-nav a[href="variety.html"]::before { background:conic-gradient(#FF5A1F 0 33%, #2C18D2 0 66%, #00B3A4 0); }
+nav a[href="variety.html"]::before { background:conic-gradient(#FF5A1F 0 25%, #2C18D2 0 50%, #00B3A4 0 75%, #FF4F8B 0); }
 .hero nav ul { padding:6px 8px; }
 @media (max-width:900px) {
   nav { grid-template-columns:auto 1fr; row-gap:8px; }
