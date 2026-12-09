@@ -33,7 +33,7 @@ document.getElementById('app').innerHTML = `
 
     <div class="giftbar"><div class="g tin">${tinArt()}</div><div><strong>Free gift included:</strong> ${VARIETY.gift}.</div></div>
 
-    <label class="subsave"><input type="checkbox" id="sub" checked><span class="ck"></span><span><b>Subscribe &amp; Save 10%</b><small>Delivered when your supply runs out | Cancel anytime</small></span></label>
+    <label class="subsave"><input type="checkbox" id="sub" checked><span class="ck"></span><span><b>Subscribe &amp; Save 20%</b><small>Delivered when your supply runs out | Cancel anytime</small></span></label>
 
     <button class="btn cart-btn" type="submit">Add to cart →</button>
     <div class="trust"><span>🚚 Free and fast shipping</span><span>🛡️ 60-day money back</span><span>📦 Ships within 24 hrs</span><span>😊 Free returns</span></div>
@@ -44,7 +44,9 @@ const price = () => VP_PRICE * (document.getElementById('sub').checked ? VP_SUB 
 function renderPrice() {
   const p = price();
   document.getElementById('vpBox').textContent = money(p / VP_N);
-  document.getElementById('vpWas').textContent = money(VP_WAS / VP_N);
+  const sub = document.getElementById('sub').checked;
+  // subscribed price is unchanged; the crossed-out price puts the 20% back on
+  document.getElementById('vpWas').textContent = money((sub ? p / 0.8 : VP_WAS) / VP_N);
   document.getElementById('vpTotal').textContent = money(p) + ' total for ' + VP_N + ' boxes';
 }
 document.getElementById('sub').onchange = renderPrice;

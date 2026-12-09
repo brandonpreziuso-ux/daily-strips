@@ -3,22 +3,22 @@
 const P = {
   energy: { name:'Energy', title:'Energy in a flash', bg:'#FF5A1F', side:'#CF3B07', top:'#FFB800', ink:'#fff', page:'#FFDB94', short:'Caffeine · B12 · L-Theanine',
     desc:'A clean, fast lift without the crash or the can. Pop one before work, the gym or a long drive.',
-   
+
     benefits:['Fast-acting lift','Smooth, no jitters','Zero sugar'],
     ingr:[['Caffeine','Natural energy to wake you up'],['L-Theanine','Smooths out the caffeine kick'],['Vitamin B12','Supports normal energy metabolism'],['Vitamin B6','Helps reduce tiredness'],['Niacin (B3)','Supports energy release from food'],['Panax Ginseng','A traditional energy botanical']] },
   sleep: { name:'Sleep', title:'Sleep, sorted', bg:'#2C18D2', side:'#1D0F97', top:'#AD85FF', ink:'#170B6F', page:'#D9C5FF', short:'Melatonin · Magnesium · L-Theanine',
     desc:'Calming ingredients to help you unwind and drift off. Take one 30 minutes before bed.',
-   
+
     benefits:['Fall asleep easier','Wake up refreshed','Non-habit forming'],
     ingr:[['Melatonin','Supports your natural sleep cycle'],['Magnesium Glycinate','Helps muscles and mind relax'],['L-Theanine','Promotes calm and relaxation'],['GABA','A calming amino acid'],['Chamomile','A classic bedtime botanical'],['Vitamin B6','Supports normal nervous system function']] },
   health: { name:'Health', title:'Your daily basics', bg:'#00B3A4', side:'#00857A', top:'#C6FF3D', ink:'#fff', page:'#E1FFA1', short:'Vitamin D3 · B12 · C · Zinc',
     desc:'Your everyday multivitamin in one strip. No big pills, no water. Take one each morning.',
-   
+
     benefits:['Daily essentials','Immune support','No big pills'],
     ingr:[['Vitamin D3','Supports bones and immunity'],['Vitamin C','Supports the immune system'],['Zinc','Supports normal immune function'],['Vitamin B12','Supports normal energy metabolism'],['Folate','Supports normal cell function'],['Vitamin A','Supports normal vision and skin']] },
   beauty: { name:'Beauty', title:'Glow from within', bg:'#FF4F8B', side:'#E61A62', top:'#FFB3CC', ink:'#fff', page:'#FFD2E1', short:'Biotin · Collagen · Vitamin C',
     desc:'Beauty support from within for hair, skin and nails. One strip a day, part of your routine.',
-   
+
     benefits:['Hair, skin and nails','Daily glow ritual','Vegan friendly'],
     ingr:[['Biotin','Supports healthy hair and nails'],['Vitamin C','Supports normal collagen formation'],['Collagen Peptides','Popular for skin elasticity'],['Hyaluronic Acid','Popular for skin hydration'],['Glutathione','An antioxidant for skin glow'],['Vitamin E','An antioxidant vitamin']] }
 };
@@ -134,7 +134,7 @@ function logoMark(k, x, y, w, color, sub) {
   let out = '<path d="' + LOGO.word + '" fill="' + color + '" transform="translate(' + f1(x) + ' ' + f1(y) + ') scale(' + s.toFixed(4) + ')"/>'
     + '<g transform="translate(' + f1(ix) + ' ' + f1(iy) + ') scale(' + (isz / 24).toFixed(4) + ')">' + (LOGO.icons[k] || LOGO.icons.brand) + '</g>';
   if (sub === 'STRIPS') out += '<path d="' + LOGO.strips + '" fill="' + color + '" transform="translate(' + f1(x + (LOGO.w - LOGO.sw) / 2 * s) + ' ' + f1(y + 42 * s) + ') scale(' + s.toFixed(4) + ')"/>';
-  else if (sub) out += '<text x="' + f1(x + w / 2) + '" y="' + f1(y + 42 * s) + '" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="' + f1(17 * s) + '" letter-spacing="' + f1(7 * s) + '" fill="' + color + '">' + sub + '</text>';
+  else if (sub) out += '<text x="' + f1(x + w / 2) + '" y="' + f1(y + 31 * s) + '" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="800" font-size="' + f1(17 * s) + '" letter-spacing="' + f1(7 * s) + '" fill="' + color + '">' + sub + '</text>';
   return out;
 }
 const logoSVG = (k = 'brand', color = 'currentColor', sub = 'STRIPS') => '<svg viewBox="0 0 100 ' + (sub ? 66 : 58) + '" role="img" aria-label="Daily Strips">' + logoMark(k, 4, 46, 92, color, sub) + '</svg>';
@@ -179,7 +179,7 @@ ${flap ? flapArt(k) : ''}
 ${sticker(5, 49, 86, 89)}
 <text x="10" y="67" font-size="18" font-weight="900" fill="${p.side}" font-family="Poppins" textLength="${Math.min(p.name.length * 12.5, 76)}" lengthAdjust="spacingAndGlyphs">${p.name.toUpperCase()}</text>
 <text x="10.5" y="78" font-size="7.5" font-weight="800" letter-spacing="1.6" fill="#14102B" font-family="Poppins">ORAL STRIPS</text>
-<rect x="10" y="83" width="${p.title.length * 3.3 + 12}" height="11" rx="5.5" fill="${p.page}" stroke="#14102B" stroke-width="1"/><text x="16" y="90.8" font-size="5.8" font-weight="800" fill="#14102B" font-family="Poppins">${p.title.toUpperCase()}</text>
+<rect x="10" y="83" width="${Math.min(p.title.length * 3.9 + 12, 78)}" height="11" rx="5.5" fill="${p.page}" stroke="#14102B" stroke-width="1"/><text x="16" y="90.8" font-size="5.8" font-weight="800" fill="#14102B" font-family="Poppins" textLength="${Math.min(p.title.length * 3.9, 66)}" lengthAdjust="spacingAndGlyphs">${p.title.toUpperCase()}</text>
 <line x1="10" x2="86" y1="100" y2="100" stroke="#14102B" stroke-width=".6" stroke-dasharray="1.5 1.5"/>
 ${bullets}
 ${sticker(5, 157, 108, 29)}
@@ -236,5 +236,50 @@ function stickerTile(k, W = 300, H = 210) {
 document.addEventListener('DOMContentLoaded', () => {
   const here = location.pathname.split('/').pop() || 'index.html'; // highlight the menu pill for this page
   document.querySelectorAll('nav ul a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === here));
-  document.body.style.backgroundImage = 'linear-gradient(rgba(255,242,223,.42), rgba(255,242,223,.42)), ' + stickerTile(P[window.PRODUCT] ? window.PRODUCT : 'mix');
+  document.body.classList.add('plain-bg');
 });
+
+// ---- hover-to-open carton (shared by the home product cards and the shop page) ----
+// cartonOpener(k, W) builds a 3D carton; draw(p) poses it for progress p in 0..1 (lid opens, strips rise, then fan)
+const _clamp = (v) => Math.min(1, Math.max(0, v)), _seg = (p, a, b) => _clamp((p - a) / (b - a));
+const _ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function cartonOpener(k, W) {
+  const el = document.createElement('div'); let H = W * 1.583;
+  el.className = 'ob'; el.style.setProperty('--W', W + 'px'); el.style.setProperty('--side', P[k].side); el.style.setProperty('--top', P[k].side);
+  const fsvg = (c) => '<svg class="' + c + '" viewBox="0 0 120 44" preserveAspectRatio="none">' + flapArt(k) + '</svg>';
+  el.innerHTML = '<div class="back"></div><div class="left"></div><div class="right"></div><div class="bottom"></div>'
+    + [0, 1, 2, 3].map(() => '<div class="strip">' + packet(k) + '</div>').join('')
+    + '<div class="front">' + boxFront(k, false) + '</div><div class="lid"><div class="flap">' + fsvg('fa') + fsvg('fb') + '</div></div>';
+  const lid = el.querySelector('.lid'), strips = [...el.querySelectorAll('.strip')];
+  const draw = (p) => {
+    W = el.offsetWidth || W; H = W * 1.583;
+    const open = _ease(_seg(p, 0, .36)), rise = _ease(_seg(p, .34, .76)), fan = _ease(_seg(p, .76, 1));
+    el.style.transform = 'perspective(1100px) translateY(' + (rise * H * .3).toFixed(1) + 'px) rotateX(' + (-14 - 10 * open + 8 * fan).toFixed(2) + 'deg) rotateY(' + (-28 + 16 * fan).toFixed(2) + 'deg)';
+    lid.style.transform = 'translateZ(' + (-W * .09).toFixed(1) + 'px) rotateX(' + (90 + 150 * open).toFixed(2) + 'deg)';
+    lid.classList.toggle('flipped', open > .6);
+    strips.forEach((s, i) => {
+      const o = i - 1.5, lift = rise * H * .9;
+      s.style.transform = 'translate3d(' + (o * W * .34 * fan).toFixed(1) + 'px,' + (-lift + Math.abs(o) * 14 * fan * W / 140).toFixed(1) + 'px,' + (o * 3) + 'px) rotateZ(' + (o * 12 * fan).toFixed(2) + 'deg)';
+    });
+  };
+  return { el, draw };
+}
+// hoverOpen(trigger, wrap, keys, W): fills wrap with cartons; hovering/focusing trigger opens them, leaving closes them
+function hoverOpen(trigger, wrap, keys, W) {
+  const ops = keys.map(k => cartonOpener(k, W)); ops.forEach(o => wrap.appendChild(o.el));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, target = 0, raf = 0, last = 0;
+  const render = () => { ops.forEach(o => o.draw(cur)); trigger.classList.toggle('open', target === 1); };
+  const loop = (now) => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const sp = target > cur ? 1 / .95 : 1 / .7;
+    cur = target > cur ? Math.min(target, cur + dt * sp) : Math.max(target, cur - dt * sp);
+    render(); raf = cur !== target ? requestAnimationFrame(loop) : 0;
+  };
+  const setT = (t) => { target = t; if (reduce) { cur = t; render(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  trigger.addEventListener('mouseenter', () => setT(1)); trigger.addEventListener('mouseleave', () => setT(0));
+  trigger.addEventListener('focusin', () => setT(1)); trigger.addEventListener('focusout', () => setT(0));
+  requestAnimationFrame(render);
+}
+// per-day price: 3-box bundle with Subscribe & Save ($84.99 for 90 strips)
+const PER_DAY = (84.99 / 90).toFixed(2);

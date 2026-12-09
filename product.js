@@ -20,7 +20,10 @@ const COPY = {
   beauty: { head:'Glow up.<br>Zero gummies.', tag:'Beauty from within.', lede:'Beauty support, minus the sugar. Peel, place, melt.', chips:['✦ Hair, skin, nails','◎ Daily ritual','❀ Vegan friendly','✕ No water needed'] }
 }[key];
 
-const SUB_OFF = 0.9; // Subscribe & Save 10%
+// Subscribe & Save: the subscribed price stays exactly what the page showed before;
+// the crossed-out "before" price is that price + 20% back on (price / 0.8). One-time = SUP price.
+const SUB = [31.49, 59.38, 84.99];
+const before = (t) => Math.round(t / 0.8 * 100) / 100;
 // supply options: boxes, price, compare-at
 const SUP = [
   // CAD one-time totals; with Subscribe & Save (on by default) 3 boxes shows ~$85.
@@ -39,14 +42,17 @@ document.getElementById('app').innerHTML = `
       <button class="arrow l" aria-label="Previous image" data-go="-1">‹</button>
       <button class="arrow r" aria-label="Next image" data-go="1">›</button>
       <div class="slides" id="slides">
-        <div class="slide art" style="--pg:${p.page}">${heroFloats()}
-          <span class="pill">${p.name} oral strips · 30 per box</span>
-          <h2>${COPY.head}</h2>
-          <span class="tagpill">${COPY.tag}</span>
-          <div class="stage">
-            ${deco(10,15,34,p.top,0)}${deco(82,60,26,'#fff',-1.5)}${deco(16,70,22,'#fff',-3)}${bub(78,12,30,p.top,-2)}${bub(6,45,18,'rgba(255,255,255,.6)',-1)}${bub(88,35,14,'rgba(255,255,255,.7)',-2.5)}
-            <div class="shadowed" id="heroBox">${box3d(key, 150)}</div>
+        <div class="slide art hero-shot" style="--pg:${p.page};--pc:${p.bg};--pt:${p.top}">
+          <div class="hs-rays" aria-hidden="true"></div>${heroFloats()}
+          <div class="hs-logo" aria-hidden="true">${logoSVG(key, p.bg, p.name.toUpperCase())}</div>
+          <div class="hs-stage">
+            <div class="hs-packs" aria-hidden="true">${[-1, 0, 1].map(o => `<div class="hs-pk" style="--o:${o}">${packet(key)}</div>`).join('')}</div>
+            <div class="shadowed" id="heroBox">${box3d(key, 190)}</div>
           </div>
+          <span class="hs-call c1">No<br><b>water</b></span>
+          <span class="hs-call c2"><b>30</b><br>strips</span>
+          <span class="hs-call c3"><b>0g</b><br>sugar</span>
+          <div class="hs-rate"><span class="stars">★★★★★</span> 4.8/5</div>
         </div>
         <div class="slide" style="background:${p.page}">
           <span class="pill">What's inside</span>
@@ -65,8 +71,9 @@ document.getElementById('app').innerHTML = `
 
   <form class="buy" id="buy">
     <div class="buy-tags" style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Sugar-free</span><span class="pill dark"><b>Free gift</b> with 3 boxes</span></div>
-    <div class="brand"><b>daily</b>strips</div>
+    <div class="plogo">${logoSVG(key, p.bg, p.name.toUpperCase())}</div>
     <h1>${p.name} strips</h1>
+    <a class="rating" href="index.html#reviews"><span class="stars" aria-hidden="true">★★★★★</span><b>4.8/5</b><span>Rated by happy customers</span></a>
     <p class="lede">${COPY.lede}</p>
     <div class="chips">${COPY.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
 
@@ -75,7 +82,7 @@ document.getElementById('app').innerHTML = `
 
     <div class="giftbar"><div class="g tin">${tinArt()}</div><div><strong>Free gift included</strong> with 3 boxes: ${GIFT}.</div></div>
 
-    <label class="subsave"><input type="checkbox" id="sub" checked><span class="ck"></span><span><b>Subscribe &amp; Save 10%</b><small>Delivered when your supply runs out | Cancel anytime</small></span></label>
+    <label class="subsave"><input type="checkbox" id="sub" checked><span class="ck"></span><span><b>Subscribe &amp; Save 20%</b><small>Delivered when your supply runs out | Cancel anytime</small></span></label>
 
     <button class="btn cart-btn" type="submit" id="mainBtn">Add to cart →</button>
     <p class="shiptoday" id="shiptoday"></p>
@@ -129,15 +136,15 @@ const money = (n) => '$' + n.toFixed(2);
 const thumb = (n) => `<div class="thumb">${Array(n).fill(boxFront(key)).join('')}</div>`;
 let picked = 2;
 function renderSupply() {
-  const off = document.getElementById('sub').checked ? SUB_OFF : 1;
   document.getElementById('supply').innerHTML = SUP.map((s, i) => {
-    const price = s.price * off;
-    const was = s.was || (off < 1 ? s.price : null);
-    return `<label class="sup">${s.badge ? `<span class="badge ${s.gift ? 'dark' : ''}">${s.badge}</span>` : ''}
+    const sub = document.getElementById('sub').checked;
+    const price = sub ? SUB[i] : s.price;
+    const was = sub ? before(SUB[i]) : s.was;
+    return `<label class="sup" style="--g1:#fff;--g2:${p.page}">${s.badge ? `<span class="badge ${s.gift ? 'dark' : ''}">${s.badge}</span>` : ''}
       <input type="radio" name="supply" value="${i}" ${i === picked ? 'checked' : ''}>
       ${thumb(s.n)}<b>${s.n} month${s.n > 1 ? 's' : ''}</b><small>${s.n} box${s.n > 1 ? 'es' : ''} · ${s.n * 30} strips</small>
       <div class="price">${money(price / s.n)}<small>/box</small></div><s>${was ? money(was / s.n) : ''}</s>
-      <div class="perday">${money(price)} total</div>${s.gift ? '<span class="gift">+ Free gift</span>' : ''}</label>`;
+      <div class="perday">${money(price)} total${sub ? '<em>20% off</em>' : ''}</div>${s.gift ? '<span class="gift">+ Free gift</span>' : ''}</label>`;
   }).join('');
   document.querySelectorAll('[name=supply]').forEach(r => r.onchange = () => picked = +r.value);
 }
@@ -146,8 +153,8 @@ renderSupply();
 
 // sticky bar summary
 const stickyInfo = () => {
-  const s = SUP[picked], off = document.getElementById('sub').checked ? SUB_OFF : 1;
-  document.getElementById('stickyImg').innerHTML = boxFront(key) + `<div><b>${p.name} strips</b><small style="display:block">${s.n} box${s.n > 1 ? 'es' : ''} · $${(s.price * off).toFixed(2)}</small></div>`;
+  const s = SUP[picked], t = document.getElementById('sub').checked ? SUB[picked] : s.price;
+  document.getElementById('stickyImg').innerHTML = boxFront(key) + `<div><b>${p.name} strips</b><small style="display:block">${s.n} box${s.n > 1 ? 'es' : ''} · $${t.toFixed(2)}</small></div>`;
 };
 document.getElementById('supply').addEventListener('change', stickyInfo);
 document.getElementById('sub').addEventListener('change', stickyInfo);
@@ -156,7 +163,7 @@ stickyInfo();
 document.getElementById('buy').onsubmit = (e) => {
   e.preventDefault();
   const s = SUP[picked], sub = document.getElementById('sub').checked;
-  Cart.add({ id: [key, s.n, sub].join('-'), key, boxes: s.n, sub, price: +(s.price * (sub ? SUB_OFF : 1)).toFixed(2) });
+  Cart.add({ id: [key, s.n, sub].join('-'), key, boxes: s.n, sub, price: sub ? SUB[picked] : s.price });
 };
 
 // sticky add-to-cart bar once the main button scrolls away
