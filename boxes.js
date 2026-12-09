@@ -236,7 +236,9 @@ function stickerTile(k, W = 300, H = 210) {
 document.addEventListener('DOMContentLoaded', () => {
   const here = location.pathname.split('/').pop() || 'index.html'; // highlight the menu pill for this page
   document.querySelectorAll('nav ul a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === here));
-  document.body.classList.add('plain-bg');
+  // product pages: that product's sticker art behind the cream product section; other pages stay plain cream
+  if (P[window.PRODUCT]) document.body.style.background = 'linear-gradient(rgba(255,242,223,.25), rgba(255,242,223,.25)), ' + stickerTile(window.PRODUCT) + ' 0 0 / 760px auto repeat fixed ' + THEMES[window.PRODUCT].bg;
+  else document.body.classList.add('plain-bg');
 });
 
 // ---- hover-to-open carton (shared by the home product cards and the shop page) ----
