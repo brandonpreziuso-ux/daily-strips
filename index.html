@@ -203,7 +203,8 @@ document.getElementById('lineup').innerHTML = keys.map(k => `<a class="float sha
 }
 
 document.getElementById('vpMini').innerHTML = VARIETY.keys.map(k => boxFront(k)).join('');
-document.querySelector('.hero').style.backgroundImage = stickerBg('mix', 360, 210);
+// hero: sticker wall, gently darkened at the edges; the spotlight behind the packs is .lineup::before in styles.css
+document.querySelector('.hero').style.backgroundImage = 'radial-gradient(ellipse 110% 85% at 70% 50%, rgba(20,16,43,0) 35%, rgba(20,16,43,.35) 100%), ' + stickerBg('mix', 360, 210);
 document.querySelector('.news').style.background = stickerBg('beauty', 300, 110) + ' center/cover';
 
 // scroll-to-open reveal: scroll progress 0..1 drives turn, lid, rise, fan, then product cycle

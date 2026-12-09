@@ -421,3 +421,12 @@ nav .right a { font-weight:800; }
   nav ul { grid-column:1 / -1; grid-row:2; justify-self:stretch; }
   nav a.logo svg { height:52px; }
 }
+
+/* home hero spotlight: soft cream glow that sits behind the floating packs and fades into the stickers */
+.lineup::before { content:''; position:absolute; left:-30%; right:-30%; top:-38%; height:150%; z-index:0; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,246,230,.97) 0%, rgba(255,246,230,.93) 42%, rgba(255,246,230,.72) 60%, rgba(255,246,230,.42) 75%, rgba(255,246,230,.16) 88%, rgba(255,246,230,0) 100%);
+  animation:spotBreathe 7s ease-in-out infinite; }
+.lineup .float { z-index:1; }
+@keyframes spotBreathe { 50% { transform:scale(1.04); opacity:.92; } }
+@media (max-width:900px) { .lineup::before { top:-30%; height:160%; left:-25%; right:-25%; } }
+@media (prefers-reduced-motion:reduce) { .lineup::before { animation:none; } }
