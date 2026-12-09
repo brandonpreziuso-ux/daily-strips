@@ -199,3 +199,6 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[href*="product.html#"]');
   if (a) try { sessionStorage.setItem('daily-p', a.getAttribute('href').split('#')[1]); } catch {}
 });
+
+// sticker pattern behind every page (replaces the plain beige), under a soft cream wash so it stays calm; content sits on cream panels in styles.css
+document.addEventListener('DOMContentLoaded', () => { document.body.style.backgroundImage = 'linear-gradient(rgba(255,242,223,.42), rgba(255,242,223,.42)), ' + stickerBg('mix', 300, 300); });

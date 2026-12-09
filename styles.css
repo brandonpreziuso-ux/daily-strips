@@ -321,3 +321,17 @@ footer a.logo svg { height:54px; }
 .pcard h3 { font-family:Anton, sans-serif; font-weight:400; font-size:34px; text-transform:uppercase; line-height:1; color:var(--tc); }
 .pcard p { font-size:14px; opacity:.75; margin:0 0 10px; }
 .pcard .btn { background:var(--tc); color:#fff; }
+
+/* funky sticker background everywhere; every content block keeps its own cream panel so it stays readable */
+body { background-color:#6B4BFF; background-size:760px auto; background-repeat:repeat; }
+section:not(.reveal):not(.shop):not(:has(.news)) { padding:22px 0 !important; }
+section:not(.reveal):not(.shop):not(:has(.news)) > .wrap, #app > .wrap.pp, body > main:not(#app), body > .wrap:has(> nav) {
+  background:var(--cream); border:3px solid var(--ink); border-radius:34px; box-shadow:0 10px 0 var(--ink);
+  padding:40px 32px; width:calc(100% - 32px); max-width:1200px; margin:0 auto;
+}
+body > .wrap:has(> nav) { padding:0 24px; margin-top:16px; border-radius:999px; }
+body > main:not(#app) { margin-top:22px; margin-bottom:22px; }
+section:has(.news) { padding:22px 0 !important; }
+.marquee { border-bottom:3px solid var(--ink); }
+footer { margin-top:22px; border-top:3px solid var(--ink); }
+#app > .wrap.pp { margin-top:22px; }
