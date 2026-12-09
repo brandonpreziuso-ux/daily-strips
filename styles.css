@@ -199,7 +199,7 @@ footer .logo { font-size:30px; }
 @media (max-width:900px) { .sticky .si small { display:none; } .sticky { gap:12px; padding:10px 14px; } }
 
 /* scroll-to-open packaging reveal */
-.reveal { height:600vh; position:relative; padding:0; background:var(--rv-bg, #FFDB94); transition:background-color .6s; }
+.reveal { height:900vh; position:relative; padding:0; background:var(--rv-bg, #FFDB94); transition:background-color .6s; }
 .rv-pin { position:sticky; top:0; height:100vh; overflow:hidden; }
 .rv-in { max-width:1200px; height:100%; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1fr 1fr; align-items:center; position:relative; }
 .rv-word { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); font-family:'Bricolage Grotesque', Impact, sans-serif; font-size:30vw; line-height:1; color:rgba(255,255,255,.45); white-space:nowrap; pointer-events:none; text-transform:uppercase; transition:opacity .4s; }
@@ -445,7 +445,9 @@ footer a.logo svg { height:96px; }
 .lineup { height:600px; }
 .lineup .float { animation:floaty 6s ease-in-out infinite; }
 .lineup .float::before { content:''; position:absolute; inset:-40px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.7), rgba(255,255,255,0) 65%); z-index:-1; animation:halo 3.2s ease-in-out infinite; }
-.lineup .float.shadowed { filter:drop-shadow(0 0 2px rgba(20,16,43,.9)) drop-shadow(0 34px 28px rgba(20,16,43,.5)); }
+.lineup .float.shadowed { filter:drop-shadow(0 0 2px rgba(20,16,43,.9)); }
+/* soft shadow painted once as a gradient: a blurred drop-shadow re-renders every frame while the box sways */
+.lineup .float.shadowed::after { content:''; position:absolute; left:8%; right:8%; bottom:-34px; height:44px; border-radius:50%; background:radial-gradient(closest-side, rgba(20,16,43,.45), rgba(20,16,43,0)); z-index:-1; pointer-events:none; }
 .lineup .b3 { animation:sway 7s ease-in-out infinite; transition:scale .3s cubic-bezier(.3,1.6,.5,1); }
 .lineup .float:nth-child(2), .lineup .float:nth-child(2) .b3 { animation-delay:-1.5s; }
 .lineup .float:nth-child(3), .lineup .float:nth-child(3) .b3 { animation-delay:-3s; }

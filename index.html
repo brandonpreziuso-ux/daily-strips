@@ -228,7 +228,9 @@ document.querySelector('.news').style.background = stickerBg('beauty', 300, 110)
     const cta = document.getElementById('rvCta'); cta.href = k + '.html'; cta.textContent = 'Shop ' + p.name + ' →';
   }
 
-  function draw(p) {
+  function draw(raw) {
+    // box opening keeps its old pace (first half of the scroll); the 4 flavors get the second half, ~1 screen each
+    const p = raw < .5 ? raw * 1.56 : .78 + (raw - .5) * .44;
     const W = ob.offsetWidth, H = ob.offsetHeight;
     const turn = ease(seg(p, 0, .14)), open = ease(seg(p, .14, .36)), rise = ease(seg(p, .34, .56)), fan = ease(seg(p, .54, .74));
     ob.style.transform = 'translateY(' + (rise * H * .42) + 'px) rotateX(' + (-14 - 14 * open + 10 * fan) + 'deg) rotateY(' + (-48 + 26 * turn + 14 * fan) + 'deg) scale(' + (.82 + .18 * turn) + ')';
@@ -241,12 +243,12 @@ document.querySelector('.news').style.background = stickerBg('beauty', 300, 110)
     const s = p < .12 ? 0 : p < .34 ? 1 : p < .56 ? 2 : p < .78 ? 3 : 4;
     if (s !== step) { step = s; steps.forEach((el, j) => el.classList.toggle('on', j === s)); }
     setProduct(p < .78 ? 0 : Math.min(3, Math.floor((p - .78) / .22 * 4)));
-    document.getElementById('rvBar').style.width = (p * 100) + '%';
+    document.getElementById('rvBar').style.width = (raw * 100) + '%';
     floats.style.setProperty('--py', (p * 60).toFixed(1));
     document.getElementById('rvHint').style.opacity = p < .05 ? 1 : 0;
   }
 
-  if (reduce) { draw(.7); }
+  if (reduce) { draw(.45); }
   else {
     const target = () => clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - innerHeight));
     // time-based easing: same glide at 60 or 120 Hz, and no redraw once settled
