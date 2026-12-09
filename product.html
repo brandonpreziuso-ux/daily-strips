@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Strips</title>
+<meta name="claude:search" content="Daily Strips product page for oral supplement strips. Choose a 1, 2 or 3 month supply with per-box pricing, toggle subscribe and save, and add to a slide-out cart. Image carousel, ingredients, FAQ and cross-sells.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,opsz,wght@100,144,900&family=Anton&family=Instrument+Serif:ital@1&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="boxes.js"></script>
+</head>
+<body>
+
+<div class="marquee"><span>DISSOLVES IN SECONDS<i>✦</i>NO WATER NEEDED<i>✦</i>FREE SHIPPING OVER $40<i>✦</i>60-DAY MONEY BACK<i>✦</i>VEGAN FRIENDLY<i>✦</i>DISSOLVES IN SECONDS<i>✦</i>NO WATER NEEDED<i>✦</i>FREE SHIPPING OVER $40<i>✦</i>60-DAY MONEY BACK<i>✦</i>VEGAN FRIENDLY<i>✦</i></span></div>
+
+<div class="wrap">
+  <nav>
+    <ul>
+      <li><a href="product.html#energy">Energy</a></li>
+      <li><a href="product.html#sleep">Sleep</a></li>
+      <li><a href="product.html#health">Health</a></li>
+      <li><a href="product.html#beauty">Beauty</a></li>
+    </ul>
+    <a href="index.html" class="logo"><b>daily</b>strips</a>
+    <div class="right"><a href="index.html#faq">FAQ</a><a href="index.html#shop" aria-label="Cart">🛍️</a></div>
+  </nav>
+</div>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a href="index.html" class="logo"><b>daily</b>strips</a><p style="margin-top:8px">Wellness that melts on your tongue.</p></div>
+      <ul><li><b>Shop</b></li><li><a href="product.html#energy">Energy</a></li><li><a href="product.html#sleep">Sleep</a></li><li><a href="product.html#health">Health</a></li><li><a href="product.html#beauty">Beauty</a></li></ul>
+      <ul><li><b>Help</b></li><li><a href="index.html#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#privacy">Privacy</a></li><li><a href="policies.html#contact">Contact</a></li></ul>
+      <ul><li><b>Follow</b></li><li>Instagram</li><li>TikTok</li></ul>
+    </div>
+    <p class="disclaimer">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Consult your physician before use if you are pregnant, nursing, or taking medication.</p>
+    <p style="margin-top:16px; opacity:.6">© 2026 Daily Strips. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true"><div class="si" id="stickyImg"></div><button class="btn" type="submit" form="buy" tabindex="-1">Add to cart →</button></div>
+
+<script>
+// hash first; sessionStorage fallback for hosts that drop the #product from links
+const q = location.hash.slice(1) || (() => { try { return sessionStorage.getItem('daily-p'); } catch { return ''; } })();
+addEventListener('hashchange', () => location.reload());
+const key = P[q] ? q : 'energy';
+const p = P[key];
+document.title = `${p.name} Strips | Daily Strips`;
+document.body.style.cssText = `--c:${p.bg};--soft:${p.page};--top:${p.top}`;
+
+function heroFloats() {
+  return [[-4, 30, 120, -12], [80, 26, 110, 14], [-2, 72, 100, 10], [82, 70, 120, -8]].map(([x, y, sz, r], j) => {
+    let n = 41 + j * 13; const rnd = () => (n = (n * 9301 + 49297) % 233280) / 233280, id = 'hf' + j;
+    return '<div class="hfl" style="left:' + x + '%;top:' + y + '%;width:' + sz + 'px;height:' + sz + 'px;transform:rotate(' + r + 'deg)"><svg viewBox="-20 -20 40 40">' + stickerDefs(id, INK) + stickerItem(key, 0, 0, rnd, id) + '</svg></div>';
+  }).join('');
+}
+const COPY = {
+  energy: { head:'Fast energy.<br>Zero cans.', tag:'Skip the coffee run.', lede:'Energy, minus the can. Peel, place, melt.', chips:['⚡ Fast-acting','✦ No jitters','◎ Zero sugar','✕ No water needed'] },
+  sleep:  { head:'Deep sleep.<br>Zero pills.', tag:'Lights out, faster.', lede:'Sleep support, minus the pills. Peel, place, melt.', chips:['☾ Fall asleep easier','✦ Wake up fresh','◎ Non-habit forming','✕ No water needed'] },
+  health: { head:'Daily vitamins.<br>Zero pills.', tag:'Your multi, simplified.', lede:'Your daily multivitamin, minus the big pills. Peel, place, melt.', chips:['✚ Daily essentials','✦ Immune support','◎ No big pills','✕ No water needed'] },
+  beauty: { head:'Glow up.<br>Zero gummies.', tag:'Beauty from within.', lede:'Beauty support, minus the sugar. Peel, place, melt.', chips:['✦ Hair, skin, nails','◎ Daily ritual','❀ Vegan friendly','✕ No water needed'] }
+}[key];
+
+const SUB_OFF = 0.9; // Subscribe & Save 10%
+// supply options: boxes, price, compare-at
+const SUP = [
+  // CAD one-time totals; with Subscribe & Save (on by default) 3 boxes shows ~$85.
+  // 2 boxes per-box sits close to 3 boxes per-box, so the bigger bundle wins
+  { n:1, price:34.99, was:null, badge:'' },
+  { n:2, price:65.98, was:69.98, badge:'' },
+  { n:3, price:94.43, was:104.97, badge:'BEST VALUE', gift:true }
+];
+const deco = (x, y, s, c, d) => `<svg class="deco" style="left:${x}%;top:${y}%;width:${s}px;animation-delay:${d}s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z" fill="${c}"/></svg>`;
+const bub = (x, y, s, c, d) => `<div class="deco" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;border-radius:50%;background:${c};animation-delay:${d}s"></div>`;
+
+document.getElementById('app').innerHTML = `
+<div class="wrap pp">
+  <div class="gal">
+    <div class="slide-wrap">
+      <button class="arrow l" aria-label="Previous image" data-go="-1">‹</button>
+      <button class="arrow r" aria-label="Next image" data-go="1">›</button>
+      <div class="slides" id="slides">
+        <div class="slide art" style="--pg:${p.page}">${heroFloats()}
+          <span class="pill">${p.name} oral strips · 30 per box</span>
+          <h2>${COPY.head}</h2>
+          <span class="tagpill">${COPY.tag}</span>
+          <div class="stage">
+            ${deco(10,15,34,p.top,0)}${deco(82,60,26,'#fff',-1.5)}${deco(16,70,22,'#fff',-3)}${bub(78,12,30,p.top,-2)}${bub(6,45,18,'rgba(255,255,255,.6)',-1)}${bub(88,35,14,'rgba(255,255,255,.7)',-2.5)}
+            <div class="shadowed" id="heroBox">${box3d(key, 150)}</div>
+          </div>
+        </div>
+        <div class="slide" style="background:${p.page}">
+          <span class="pill">What's inside</span>
+          <h2>Simple ingredients.<br>Nothing weird.</h2>
+          <div class="ing-grid">${p.ingr.map(([n, d]) => `<div><b>${n}</b>${d}</div>`).join('')}</div>
+        </div>
+        <div class="slide" style="background:${p.top}">
+          <span class="pill">How to use</span>
+          <h2>Three seconds.<br>Zero water.</h2>
+          <div class="step-list"><div><span>1</span>Peel one strip from the pack</div><div><span>2</span>Place it on your tongue</div><div><span>3</span>Let it melt. That's it.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dots" id="dots">${[0,1,2].map(i => `<button aria-label="Image ${i + 1}" data-i="${i}"></button>`).join('')}</div>
+  </div>
+
+  <form class="buy" id="buy">
+    <div class="buy-tags" style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Sugar-free</span><span class="pill dark"><b>Free gift</b> with 3 boxes</span></div>
+    <div class="brand"><b>daily</b>strips</div>
+    <h1>${p.name} strips</h1>
+    <p class="lede">${COPY.lede}</p>
+    <div class="chips">${COPY.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+
+    <div class="lbl">Choose your supply: <small style="font-weight:600;opacity:.6">(prices in CAD)</small></div>
+    <div class="supply" id="supply"></div>
+
+    <div class="giftbar"><div class="g">🎁</div><div><strong>Free gift included</strong> with 3 boxes: Daily Strips travel tin.</div></div>
+
+    <label class="subsave"><input type="checkbox" id="sub" checked><span class="ck"></span><span><b>Subscribe &amp; Save 10%</b><small>Delivered when your supply runs out | Cancel anytime</small></span></label>
+
+    <button class="btn cart-btn" type="submit" id="mainBtn">Add to cart →</button>
+    <p class="shiptoday" id="shiptoday"></p>
+    <div class="trust"><span>🚚 Free and fast shipping</span><span>🛡️ 60-day money back</span><span>📦 Ships within 24 hrs</span><span>😊 Free returns</span></div>
+  </form>
+</div>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <h2>Why you'll love it</h2>
+    <p class="sub">${p.name} that fits in your wallet.</p>
+    <div class="why">${p.benefits.map((b, i) => `<div style="background:${i % 2 ? p.page : '#fff'}"><b>${b}</b></div>`).join('')}<div style="background:${p.page}"><b>Melts in seconds</b>No water needed</div></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap faq">
+    <h2>${p.name} FAQ</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>When should I take ${p.name} strips?</summary><p>${key === 'sleep' ? 'About 30 minutes before bed.' : key === 'health' ? 'Once a day, ideally in the morning.' : key === 'beauty' ? 'Once a day, any time. Consistency matters most.' : 'Whenever you need it, up to the daily limit on the box.'}</p></details>
+    <details><summary>How many can I take per day?</summary><p>Follow the directions on the box. [Confirm daily limit with your manufacturer.]</p></details>
+    <details><summary>Can I combine with other Daily Strips?</summary><p>Many people pair Energy in the morning with Sleep at night. Check with your doctor if you take other supplements or medications.</p></details>
+    <details><summary>What if I don't love it?</summary><p>You're covered by our 60-day money-back guarantee.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Complete the lineup</h2>
+    <p class="sub">Bundle all 4 and save 20%.</p>
+    <div class="grid">${Object.keys(P).filter(k => k !== key).map(k => `
+      <a class="pcard" href="product.html#${k}" style="--pg:${P[k].page};--tc:${P[k].bg}">
+        <div class="shadowed">${box3d(k, 100)}</div><h3>${P[k].name}</h3><p>${P[k].short}</p>
+        <span class="btn">Shop ${P[k].name} →</span></a>`).join('')}</div>
+  </div>
+</section>`;
+
+// carousel
+let cur = 0;
+const show = (i) => {
+  cur = (i + 3) % 3;
+  document.getElementById('slides').style.transform = `translateX(-${cur * 100}%)`;
+  document.querySelectorAll('#dots button').forEach((b, j) => b.classList.toggle('on', j === cur));
+};
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(cur + +b.dataset.go));
+document.querySelectorAll('#dots button').forEach(b => b.onclick = () => show(+b.dataset.i));
+show(0);
+
+// supply cards, re-priced when Subscribe & Save is toggled
+const money = (n) => '$' + n.toFixed(2);
+const thumb = (n) => `<div class="thumb">${Array(n).fill(boxFront(key)).join('')}</div>`;
+let picked = 2;
+function renderSupply() {
+  const off = document.getElementById('sub').checked ? SUB_OFF : 1;
+  document.getElementById('supply').innerHTML = SUP.map((s, i) => {
+    const price = s.price * off;
+    const was = s.was || (off < 1 ? s.price : null);
+    return `<label class="sup">${s.badge ? `<span class="badge ${s.gift ? 'dark' : ''}">${s.badge}</span>` : ''}
+      <input type="radio" name="supply" value="${i}" ${i === picked ? 'checked' : ''}>
+      ${thumb(s.n)}<b>${s.n} month${s.n > 1 ? 's' : ''}</b><small>${s.n} box${s.n > 1 ? 'es' : ''} · ${s.n * 30} strips</small>
+      <div class="price">${money(price / s.n)}<small>/box</small></div><s>${was ? money(was / s.n) : ''}</s>
+      <div class="perday">${money(price)} total</div>${s.gift ? '<span class="gift">+ Free gift</span>' : ''}</label>`;
+  }).join('');
+  document.querySelectorAll('[name=supply]').forEach(r => r.onchange = () => picked = +r.value);
+}
+document.getElementById('sub').onchange = renderSupply;
+renderSupply();
+
+// sticky bar summary
+const stickyInfo = () => {
+  const s = SUP[picked], off = document.getElementById('sub').checked ? SUB_OFF : 1;
+  document.getElementById('stickyImg').innerHTML = boxFront(key) + `<div><b>${p.name} strips</b><small style="display:block">${s.n} box${s.n > 1 ? 'es' : ''} · $${(s.price * off).toFixed(2)}</small></div>`;
+};
+document.getElementById('supply').addEventListener('change', stickyInfo);
+document.getElementById('sub').addEventListener('change', stickyInfo);
+stickyInfo();
+
+document.getElementById('buy').onsubmit = (e) => {
+  e.preventDefault();
+  const s = SUP[picked], sub = document.getElementById('sub').checked;
+  Cart.add({ id: [key, s.n, sub].join('-'), key, boxes: s.n, sub, price: +(s.price * (sub ? SUB_OFF : 1)).toFixed(2) });
+};
+
+// sticky add-to-cart bar once the main button scrolls away
+new IntersectionObserver(([en]) => {
+  const st = document.getElementById('sticky');
+  st.classList.toggle('show', !en.isIntersecting && en.boundingClientRect.top < 0);
+  st.setAttribute('aria-hidden', !st.classList.contains('show'));
+}).observe(document.getElementById('mainBtn'));
+
+// shortcut: assumes a 2pm local cutoff Mon-Fri, set this to your warehouse's real cutoff and timezone
+function shipToday() {
+  const now = new Date(), cut = new Date(now); cut.setHours(14, 0, 0, 0);
+  const day = now.getDay(), el = document.getElementById('shiptoday');
+  if (day === 0 || day === 6 || now >= cut && day === 5) { el.innerHTML = '📦 Order now, ships <b>Monday</b>'; return; }
+  if (now >= cut) { el.innerHTML = '📦 Order now, ships <b>tomorrow</b>'; return; }
+  const m = Math.floor((cut - now) / 60000);
+  el.innerHTML = `📦 Order within <b>${Math.floor(m / 60)}h ${m % 60}m</b> to ship today`;
+}
+shipToday(); setInterval(shipToday, 30000);
+</script>
+<script src="cart.js"></script>
+</body>
+</html>
