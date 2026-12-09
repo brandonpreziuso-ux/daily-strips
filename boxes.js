@@ -217,5 +217,7 @@ function stickerTile(k, W = 300, H = 210) {
 }
 // page background: the product's own theme on product pages, the mixed one elsewhere
 document.addEventListener('DOMContentLoaded', () => {
+  const here = location.pathname.split('/').pop() || 'index.html'; // highlight the menu pill for this page
+  document.querySelectorAll('nav ul a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === here));
   document.body.style.backgroundImage = 'linear-gradient(rgba(255,242,223,.42), rgba(255,242,223,.42)), ' + stickerTile(P[window.PRODUCT] ? window.PRODUCT : 'mix');
 });

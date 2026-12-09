@@ -379,3 +379,21 @@ html, body { overflow-x:clip; } /* stray floating art never makes the page wobbl
 .vp-mini { display:flex; gap:3px; flex:none; } .vp-mini svg { width:34px; height:auto; display:block; border-radius:3px; }
 .ci-img.vp { display:flex; gap:1px; align-items:center; justify-content:center; } .ci-img.vp svg { width:31%; height:auto; }
 @media (max-width:640px) { .vp-promo { flex-wrap:wrap; } .vp-promo .btn { margin-left:0; width:100%; text-align:center; } .vp-slide .vp-boxes { transform:scale(.8); transform-origin:bottom; } }
+
+/* top menu: chunky product pills (colour dot, fills with the product colour on hover / on its own page) */
+nav ul { gap:8px; align-items:center; }
+nav ul a { display:inline-flex; align-items:center; gap:7px; padding:6px 15px 6px 8px; border:2.5px solid var(--ink); border-radius:999px; background:#fff; color:var(--ink); font-weight:800; font-size:14px; box-shadow:0 3px 0 var(--ink); white-space:nowrap; transition:transform .15s, background-color .2s, color .2s; }
+nav ul a::before { content:''; width:14px; height:14px; border-radius:50%; background:var(--tc); border:2px solid var(--ink); flex:none; }
+nav ul a:hover, nav ul a.on { background:var(--tc); color:#fff; transform:translateY(-2px); }
+nav ul a.on::before, nav ul a:hover::before { background:#fff; }
+nav a[href="energy.html"] { --tc:#FF5A1F; } nav a[href="sleep.html"] { --tc:#2C18D2; } nav a[href="health.html"] { --tc:#00B3A4; } nav a[href="beauty.html"] { --tc:#FF4F8B; }
+nav a[href="variety.html"] { --tc:#6B4BFF; }
+nav a[href="variety.html"]::before { background:conic-gradient(#FF5A1F 0 33%, #2C18D2 0 66%, #00B3A4 0); }
+.hero nav ul { padding:6px 8px; }
+@media (max-width:900px) {
+  nav { grid-template-columns:auto 1fr; row-gap:8px; }
+  nav ul { display:flex; grid-column:1 / -1; grid-row:2; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  nav ul::-webkit-scrollbar { display:none; }
+  body > .wrap:has(> nav) { border-radius:28px; }
+  .hero nav ul { border-radius:22px; }
+}
