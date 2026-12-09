@@ -363,3 +363,19 @@ html, body { overflow-x:clip; } /* stray floating art never makes the page wobbl
   .shop-card { padding:22px 12px; }
   .tab { padding:6px 14px 6px 8px; font-size:14px; }
 }
+
+/* variety pack */
+.vp-slide .vp-boxes { display:flex; align-items:flex-end; justify-content:center; gap:4px; margin-top:auto; padding-bottom:12px; }
+.vp-slide .vp-boxes > :nth-child(2) { transform:translateY(-14px) scale(1.08); z-index:1; }
+.vp-list { display:grid; gap:10px; margin:18px 0; }
+.vp-item { display:flex; align-items:center; gap:12px; border:2.5px solid var(--ink); border-radius:18px; padding:8px 14px 8px 8px; background:radial-gradient(circle at 10% 50%, #fff 0, var(--pg) 80%); box-shadow:0 4px 0 var(--ink); transition:transform .15s; }
+.vp-item:hover { transform:translateY(-2px); }
+.vp-item b { color:var(--tc); font-size:18px; display:block; line-height:1.1; } .vp-item small { font-size:12px; opacity:.75; }
+.vp-item > span { margin-left:auto; font-weight:800; font-size:12px; white-space:nowrap; }
+.vp-thumb { width:40px; flex:none; } .vp-thumb svg { width:100%; height:auto; display:block; border-radius:3px; }
+.vp-price { margin:6px 0 14px; } .vp-price .big { font-size:40px; font-weight:800; letter-spacing:-1.5px; } .vp-price small { font-weight:700; opacity:.6; } .vp-price s { opacity:.5; margin-left:6px; }
+.vp-promo { display:flex; align-items:center; gap:16px; margin-top:26px; border:3px solid var(--ink); border-radius:24px; padding:14px 18px; background:linear-gradient(90deg, #FFE0A3, #E3D4FF, #E1FFA1); box-shadow:0 6px 0 var(--ink); text-align:left; }
+.vp-promo b { display:block; font-size:20px; } .vp-promo small { opacity:.75; } .vp-promo .btn { margin-left:auto; white-space:nowrap; }
+.vp-mini { display:flex; gap:3px; flex:none; } .vp-mini svg { width:34px; height:auto; display:block; border-radius:3px; }
+.ci-img.vp { display:flex; gap:1px; align-items:center; justify-content:center; } .ci-img.vp svg { width:31%; height:auto; }
+@media (max-width:640px) { .vp-promo { flex-wrap:wrap; } .vp-promo .btn { margin-left:0; width:100%; text-align:center; } .vp-slide .vp-boxes { transform:scale(.8); transform-origin:bottom; } }

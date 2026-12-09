@@ -199,6 +199,9 @@ document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a
 
 
 // sticker pattern behind every page (replaces the plain beige), under a soft cream wash so it stays calm; content sits on cream panels in styles.css
+// variety pack: one box each of these three; gift text is a placeholder until the gift is chosen
+const VARIETY = { name: 'Variety Pack', page: '#EAE3FF', keys: ['energy', 'sleep', 'health'], gift: 'Daily Strips travel tin' };
+
 // tile that repeats with no seams: grid spacing divides W x H exactly and edge stickers are drawn again on the opposite side
 function stickerTile(k, W = 300, H = 210) {
   const t = THEMES[k], id = 'tl' + k; let n = t.seed; const rnd = () => (n = (n * 9301 + 49297) % 233280) / 233280;

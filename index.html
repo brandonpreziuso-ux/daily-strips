@@ -29,7 +29,7 @@
       <li><a href="energy.html">Energy</a></li>
       <li><a href="sleep.html">Sleep</a></li>
       <li><a href="health.html">Health</a></li>
-      <li><a href="beauty.html">Beauty</a></li>
+      <li><a href="beauty.html">Beauty</a></li><li><a href="variety.html">Variety</a></li>
     </ul>
     <a href="index.html" class="logo"><b>daily</b>strips</a>
     <div class="right"><a href="#faq">FAQ</a><a href="#shop" aria-label="Cart">🛍️</a></div>
@@ -79,6 +79,7 @@
       <p class="sub">Four formulas. One easy habit. 30 strips per box.</p>
       <div class="tabs" role="tablist" aria-label="Product type" id="shopTabs"></div>
       <div class="shop-body" id="shopBody" role="tabpanel" aria-live="polite"></div>
+      <a class="vp-promo" href="variety.html"><div class="vp-mini" id="vpMini"></div><div><b>Can't pick? Variety pack</b><small>Energy + Sleep + Health · 3 boxes · free gift</small></div><span class="btn">Shop variety →</span></a>
     </div>
   </div>
 </section>
@@ -158,7 +159,7 @@
   <div class="wrap">
     <div class="cols">
       <div><a href="index.html" class="logo"><b>daily</b>strips</a><p style="margin-top:8px">Wellness that melts on your tongue.</p></div>
-      <ul><li><b>Shop</b></li><li><a href="energy.html">Energy</a></li><li><a href="sleep.html">Sleep</a></li><li><a href="health.html">Health</a></li><li><a href="beauty.html">Beauty</a></li></ul>
+      <ul><li><b>Shop</b></li><li><a href="energy.html">Energy</a></li><li><a href="sleep.html">Sleep</a></li><li><a href="health.html">Health</a></li><li><a href="beauty.html">Beauty</a></li><li><a href="variety.html">Variety</a></li></ul>
       <ul><li><b>Help</b></li><li><a href="#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#privacy">Privacy</a></li><li><a href="policies.html#contact">Contact</a></li></ul>
       <ul><li><b>Follow</b></li><li>Instagram</li><li>TikTok</li></ul>
     </div>
@@ -201,6 +202,7 @@ document.getElementById('lineup').innerHTML = keys.map(k => `<a class="float sha
   (window.requestIdleCallback || setTimeout)(() => keys.forEach((_, i) => paint(i)));
 }
 
+document.getElementById('vpMini').innerHTML = VARIETY.keys.map(k => boxFront(k)).join('');
 document.querySelector('.hero').style.backgroundImage = stickerBg('mix', 360, 210);
 document.querySelector('.news').style.background = stickerBg('beauty', 300, 110) + ' center/cover';
 

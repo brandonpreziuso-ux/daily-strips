@@ -2,7 +2,7 @@
 // shortcut: no real checkout, the Checkout button is a placeholder until a store (e.g. Shopify) is connected
 const FREE_SHIP = 40;
 const Cart = {
-  items: (() => { try { return JSON.parse(localStorage.getItem('daily-cart') || '[]').filter(i => P[i.key]); } catch { return []; } })(), // drops items saved under retired products
+  items: (() => { try { return JSON.parse(localStorage.getItem('daily-cart') || '[]').filter(i => P[i.key] || i.key === 'variety'); } catch { return []; } })(), // drops items saved under retired products
   save() { try { localStorage.setItem('daily-cart', JSON.stringify(this.items)); } catch {} this.render(); },
   add(item) {
     const same = this.items.find(i => i.id === item.id);
@@ -25,8 +25,8 @@ const Cart = {
     document.querySelectorAll('.cart-count').forEach(e => { e.textContent = this.count(); e.hidden = !this.count(); });
     document.getElementById('cart-body').innerHTML = this.items.length ? this.items.map(i => `
       <div class="ci">
-        <div class="ci-img" style="background:${P[i.key].page}">${boxFront(i.key)}</div>
-        <div class="ci-info"><b>${P[i.key].name} strips</b><small>${i.boxes} box${i.boxes > 1 ? 'es' : ''}${i.sub ? ' · Subscribe & save' : ''}</small>
+        <div class="ci-img${i.key === 'variety' ? ' vp' : ''}" style="background:${(P[i.key] || VARIETY).page}">${i.key === 'variety' ? VARIETY.keys.map(k => boxFront(k)).join('') : boxFront(i.key)}</div>
+        <div class="ci-info"><b>${i.key === 'variety' ? VARIETY.name : P[i.key].name + ' strips'}</b><small>${i.boxes} box${i.boxes > 1 ? 'es' : ''}${i.sub ? ' · Subscribe & save' : ''}</small>
           <div class="ci-q"><button aria-label="Remove one" onclick="Cart.qty('${i.id}',-1)">−</button><span>${i.qty}</span><button aria-label="Add one" onclick="Cart.qty('${i.id}',1)">+</button></div></div>
         <b>$${(i.price * i.qty).toFixed(2)}</b>
       </div>`).join('') : '<p class="empty">Your cart is empty.<br><a href="index.html#shop">Find your strip →</a></p>';
