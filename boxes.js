@@ -203,6 +203,22 @@ document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a
 const GIFT = 'a pocket travel tin covered in our sticker art';
 const VARIETY = { name: 'Variety Pack', page: '#EAE3FF', keys: ['energy', 'sleep', 'health', 'beauty'], gift: GIFT };
 
+// free gift: pocket tin, seen from above at a slight tilt; lid wrapped in the mixed sticker art, white label with the logo
+function tinArt(id = 'tin') {
+  const W = 150, H = 100, r = 18, side = 12;
+  return '<svg viewBox="-6 -6 ' + (W + 12) + ' ' + (H + side + 14) + '" role="img" aria-label="Daily Strips sticker travel tin">'
+    + '<defs><clipPath id="' + id + 'c"><rect width="' + W + '" height="' + H + '" rx="' + r + '"/></clipPath>'
+    + '<linearGradient id="' + id + 'm" x1="0" x2="1"><stop offset="0" stop-color="#9aa3b5"/><stop offset=".45" stop-color="#eef1f6"/><stop offset="1" stop-color="#7d8597"/></linearGradient>'
+    + '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'
+    + '<rect x="2" y="' + (side + 4) + '" width="' + W + '" height="' + H + '" rx="' + r + '" fill="' + INK + '" opacity=".25"/>'
+    + '<rect y="' + side + '" width="' + W + '" height="' + H + '" rx="' + r + '" fill="url(#' + id + 'm)" stroke="' + INK + '" stroke-width="2.5"/>'
+    + '<g clip-path="url(#' + id + 'c)">' + doodleWall('mix', id, W, H, -8) + '<rect width="' + W + '" height="' + H + '" fill="url(#' + id + 'g)"/></g>'
+    + '<rect width="' + W + '" height="' + H + '" rx="' + r + '" fill="none" stroke="' + INK + '" stroke-width="2.5"/>'
+    + '<rect x="' + (W / 2 - 34) + '" y="' + (H / 2 - 19) + '" width="68" height="38" rx="12" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'
+    + logoMark('brand', W / 2 - 25, H / 2 + 8, 50, INK, 'STRIPS')
+    + '</svg>';
+}
+
 // tile that repeats with no seams: grid spacing divides W x H exactly and edge stickers are drawn again on the opposite side
 function stickerTile(k, W = 300, H = 210) {
   const t = THEMES[k], id = 'tl' + k; let n = t.seed; const rnd = () => (n = (n * 9301 + 49297) % 233280) / 233280;

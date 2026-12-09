@@ -31,7 +31,7 @@ document.getElementById('app').innerHTML = `
       <small style="opacity:.6">(prices in CAD)</small>
     </div>
 
-    <div class="giftbar"><div class="g">🎁</div><div><strong>Free gift included:</strong> ${VARIETY.gift}.</div></div>
+    <div class="giftbar"><div class="g tin">${tinArt()}</div><div><strong>Free gift included:</strong> ${VARIETY.gift}.</div></div>
 
     <label class="subsave"><input type="checkbox" id="sub" checked><span class="ck"></span><span><b>Subscribe &amp; Save 10%</b><small>Delivered when your supply runs out | Cancel anytime</small></span></label>
 

@@ -397,3 +397,8 @@ nav a[href="variety.html"]::before { background:conic-gradient(#FF5A1F 0 25%, #2
   body > .wrap:has(> nav) { border-radius:28px; }
   .hero nav ul { border-radius:22px; }
 }
+
+/* free gift tin drawing in the gift bar */
+.giftbar .g.tin { width:92px; height:auto; background:none; transform:rotate(-6deg); filter:drop-shadow(0 3px 0 rgba(0,0,0,.25)); transition:transform .25s; }
+.giftbar:hover .g.tin { transform:rotate(3deg) scale(1.06); }
+.giftbar .g.tin svg { width:100%; height:auto; display:block; }
