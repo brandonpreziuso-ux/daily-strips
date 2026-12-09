@@ -92,6 +92,42 @@
   </div>
 </section>
 
+<section id="benefits" style="padding-top:0">
+  <div class="wrap">
+    <p style="text-align:center;margin-bottom:14px"><span class="pill">The benefits</span></p>
+    <h2>Better formulas.<br>Better way to take them.</h2>
+    <p class="sub">Four daily formulas, delivered by a strip that melts on your tongue.</p>
+    <h3 class="ben-h">What it does for you</h3>
+    <div class="ben-prod" id="benProd"></div>
+    <h3 class="ben-h">Why the strip wins</h3>
+    <div class="ben">
+      <div class="ben-hero">
+        <span class="ben-big">&lt;30<small>sec</small></span>
+        <p>From tongue to fully melted. No water, no chewing, no waiting for a pill to break down.</p>
+        <div class="ben-stats">
+          <div><b>0</b>glasses of water</div>
+          <div><b>30</b>strips per box</div>
+          <div><b>4</b>formulas</div>
+        </div>
+        <a class="btn" href="#shop">Shop strips →</a>
+      </div>
+      <div class="ben-grid">
+        <div><i style="background:var(--yellow)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 10.5A6 6 0 0 1 6 13.5C6 10.2 9 7 12 3z"/></svg></i><h3>Absorbs right in your mouth*</h3><p>The lining of your mouth is thin and packed with blood vessels, so ingredients can start absorbing before they reach your stomach.</p></div>
+        <div><i style="background:var(--lav)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h12"/><path d="M12 6l6 6-6 6"/><path d="M20 5v14"/></svg></i><h3>Less lost along the way*</h3><p>What absorbs in the mouth can skip the first pass through your gut and liver, where pills lose part of their dose.</p></div>
+        <div><i style="background:var(--lime)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg></i><h3>No pills to swallow</h3><p>Made for anyone who gags on capsules. Nothing to chew, nothing to wash down.</p></div>
+        <div><i style="background:#FFB3CF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7v10M12 7v10M16 7v10"/></svg></i><h3>Exact dose, every strip</h3><p>Each strip is pre-measured and sealed, so every one delivers the same amount. No splitting, no guessing.</p></div>
+      </div>
+    </div>
+    <div class="ben-src">
+      <b>Backed by research</b>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9323338" target="_blank" rel="noopener">Pharmaceuticals, 2022 ↗</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3757902" target="_blank" rel="noopener">Int. J. Pharm. Investigation ↗</a>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5059831" target="_blank" rel="noopener">Saudi Pharm. Journal ↗</a>
+    </div>
+    <p class="ben-note">*Based on published reviews of oral thin-film delivery in general, not studies of Daily Strips. Results vary by ingredient and person.</p>
+  </div>
+</section>
+
 <section id="why" style="padding-top:0">
   <div class="wrap">
     <h2>Why strips beat pills</h2>
@@ -262,6 +298,17 @@ document.querySelector('.news').style.background = stickerBg('beauty', 300, 110)
     requestAnimationFrame(loop);
   }
 }
+</script>
+<script>
+// benefits section: one card per formula, from the shared product data in boxes.js
+document.getElementById('benProd').innerHTML = Object.entries(P).map(([k, p]) => `
+  <a class="bp" href="${k}.html" style="--c:${p.bg};--soft:${p.page}">
+    <span class="bp-top">${p.name}</span>
+    <b>${p.title}</b>
+    <small>${p.short}</small>
+    <ul>${p.benefits.map(t => `<li>${t}</li>`).join('')}</ul>
+    <span class="bp-go">Shop ${p.name} →</span>
+  </a>`).join('');
 </script>
 <script src="cart.js"></script>
 <script src="menu.js"></script>
