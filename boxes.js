@@ -195,10 +195,22 @@ function box3d(k, size = 150, cls = '') {
 // swap every text logo for the new wordmark
 document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a.logo, .brand').forEach(el => { el.innerHTML = logoSVG('brand'); }));
 
-document.addEventListener('click', (e) => {
-  const a = e.target.closest && e.target.closest('a[href*="product.html#"]');
-  if (a) try { sessionStorage.setItem('daily-p', a.getAttribute('href').split('#')[1]); } catch {}
-});
 
 // sticker pattern behind every page (replaces the plain beige), under a soft cream wash so it stays calm; content sits on cream panels in styles.css
-document.addEventListener('DOMContentLoaded', () => { document.body.style.backgroundImage = 'linear-gradient(rgba(255,242,223,.42), rgba(255,242,223,.42)), ' + stickerBg('mix', 300, 300); });
+// tile that repeats with no seams: grid spacing divides W x H exactly and edge stickers are drawn again on the opposite side
+function stickerTile(k, W = 300, H = 210) {
+  const t = THEMES[k], id = 'tl' + k; let n = t.seed; const rnd = () => (n = (n * 9301 + 49297) % 233280) / 233280;
+  let out = stickerDefs(id, t.speck) + '<rect width="' + W + '" height="' + H + '" fill="' + t.bg + '"/><rect width="' + W + '" height="' + H + '" fill="url(#' + id + 'sp)"/>';
+  for (let r = 0; r < H / 21; r++) for (let c = 0; c < W / 25; c++) {
+    const x = c * 25 + (r % 2 ? 12.5 : 0) + (rnd() - .5) * 6, y = r * 21 + (rnd() - .5) * 5, item = stickerItem(k, 0, 0, rnd, id);
+    for (const dx of [-W, 0, W]) for (const dy of [-H, 0, H]) {
+      const X = x + dx, Y = y + dy;
+      if (X > -28 && X < W + 28 && Y > -28 && Y < H + 28) out += '<g transform="translate(' + f1(X) + ' ' + f1(Y) + ')">' + item + '</g>';
+    }
+  }
+  return "url('data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '">' + out + '</svg>').replace(/'/g, '%27') + "')";
+}
+// page background: the product's own theme on product pages, the mixed one elsewhere
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.style.backgroundImage = 'linear-gradient(rgba(255,242,223,.42), rgba(255,242,223,.42)), ' + stickerTile(P[window.PRODUCT] ? window.PRODUCT : 'mix');
+});

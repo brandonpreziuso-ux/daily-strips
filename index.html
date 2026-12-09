@@ -26,10 +26,10 @@
 
   <nav>
     <ul>
-      <li><a href="product.html#energy">Energy</a></li>
-      <li><a href="product.html#sleep">Sleep</a></li>
-      <li><a href="product.html#health">Health</a></li>
-      <li><a href="product.html#beauty">Beauty</a></li>
+      <li><a href="energy.html">Energy</a></li>
+      <li><a href="sleep.html">Sleep</a></li>
+      <li><a href="health.html">Health</a></li>
+      <li><a href="beauty.html">Beauty</a></li>
     </ul>
     <a href="index.html" class="logo"><b>daily</b>strips</a>
     <div class="right"><a href="#faq">FAQ</a><a href="#shop" aria-label="Cart">🛍️</a></div>
@@ -61,7 +61,7 @@
         <div class="rv-step"><span class="pill">Flip it open</span><h2>One flick,<br>you're in.</h2><p>A pocket-size flip-top that survives your bag, your car and your gym locker.</p></div>
         <div class="rv-step"><span class="pill">30 strips inside</span><h2>Thinner than<br>a stamp.</h2><p>Each strip melts in seconds. No water, no swallowing, no waiting.</p></div>
         <div class="rv-step"><span class="pill">Individually wrapped</span><h2>Sealed fresh,<br>every strip.</h2><p>Each strip gets its own wrapper. Toss one in your pocket and go.</p></div>
-        <div class="rv-step"><span class="pill">The lineup</span><h2 id="rvName">Energy.</h2><p id="rvDesc"></p><p style="margin-top:18px"><a class="btn" id="rvCta" href="product.html#energy">Shop Energy →</a></p></div>
+        <div class="rv-step"><span class="pill">The lineup</span><h2 id="rvName">Energy.</h2><p id="rvDesc"></p><p style="margin-top:18px"><a class="btn" id="rvCta" href="energy.html">Shop Energy →</a></p></div>
       </div>
       <div class="rv-stage"><div class="ob" id="ob"></div></div>
     </div>
@@ -158,7 +158,7 @@
   <div class="wrap">
     <div class="cols">
       <div><a href="index.html" class="logo"><b>daily</b>strips</a><p style="margin-top:8px">Wellness that melts on your tongue.</p></div>
-      <ul><li><b>Shop</b></li><li><a href="product.html#energy">Energy</a></li><li><a href="product.html#sleep">Sleep</a></li><li><a href="product.html#health">Health</a></li><li><a href="product.html#beauty">Beauty</a></li></ul>
+      <ul><li><b>Shop</b></li><li><a href="energy.html">Energy</a></li><li><a href="sleep.html">Sleep</a></li><li><a href="health.html">Health</a></li><li><a href="beauty.html">Beauty</a></li></ul>
       <ul><li><b>Help</b></li><li><a href="#faq">FAQ</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#privacy">Privacy</a></li><li><a href="policies.html#contact">Contact</a></li></ul>
       <ul><li><b>Follow</b></li><li>Instagram</li><li>TikTok</li></ul>
     </div>
@@ -169,7 +169,7 @@
 
 <script>
 const keys = Object.keys(P);
-document.getElementById('lineup').innerHTML = keys.map(k => `<a class="float shadowed" href="product.html#${k}">${box3d(k, 165)}</a>`).join('');
+document.getElementById('lineup').innerHTML = keys.map(k => `<a class="float shadowed" href="${k}.html">${box3d(k, 165)}</a>`).join('');
 // shop: one section, a tab per type; picking a type swaps the panel and cross-fades that type's sticker background
 {
   const tabs = document.getElementById('shopTabs'), body = document.getElementById('shopBody'), bgs = document.getElementById('shopBgs');
@@ -187,7 +187,7 @@ document.getElementById('lineup').innerHTML = keys.map(k => `<a class="float sha
       + '<div class="shop-info"><h3>' + p.name + '</h3><p class="tag">' + p.title + '</p><p>' + p.desc + '</p>'
       + '<div class="chips">' + p.benefits.map(b => '<span class="chip">✓ ' + b + '</span>').join('') + '</div>'
       + '<p class="ingr"><b>Key ingredients:</b> ' + p.short + '</p><div class="price">$28.33 <small>CAD /box with 3-box bundle</small></div>'
-      + '<a class="btn big" href="product.html#' + k + '">Shop ' + p.name + ' →</a></div>';
+      + '<a class="btn big" href="' + k + '.html">Shop ' + p.name + ' →</a></div>';
     body.classList.remove('pop'); void body.offsetWidth; body.classList.add('pop');
   };
   tabs.onclick = (e) => { const t = e.target.closest('.tab'); if (t) pick(+t.dataset.i); };
@@ -242,7 +242,7 @@ document.querySelector('.news').style.background = stickerBg('beauty', 300, 110)
     document.getElementById('rvWord').textContent = p.name;
     document.getElementById('rvName').textContent = p.name + '.';
     document.getElementById('rvDesc').textContent = p.desc;
-    const cta = document.getElementById('rvCta'); cta.href = 'product.html#' + k; cta.textContent = 'Shop ' + p.name + ' →';
+    const cta = document.getElementById('rvCta'); cta.href = k + '.html'; cta.textContent = 'Shop ' + p.name + ' →';
   }
 
   function draw(p) {

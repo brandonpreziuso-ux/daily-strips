@@ -4,7 +4,8 @@ Static site for Daily Strips oral supplement strips (Energy, Sleep, Health, Beau
 No build step: open `index.html` in a browser.
 
 - `index.html` home page (hero, scroll box-opening animation, tabbed shop)
-- `product.html#energy|sleep|health|beauty` product page (pricing tiers are in `SUP`, CAD)
+- `energy.html`, `sleep.html`, `health.html`, `beauty.html` product pages: identical shells that set `window.PRODUCT`; all logic is in `product.js` (pricing tiers in `SUP`, CAD). `product.html#key` still works for old links
+- Edit the shared nav/footer in every page shell if you change it
 - `policies.html` shipping, returns, privacy (placeholders)
 - `boxes.js` product data, sticker art, logo, box and packet drawings
 - `cart.js` cart drawer (localStorage; checkout not connected yet)
