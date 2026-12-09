@@ -335,3 +335,31 @@ section:has(.news) { padding:22px 0 !important; }
 .marquee { border-bottom:3px solid var(--ink); }
 footer { margin-top:22px; border-top:3px solid var(--ink); }
 #app > .wrap.pp { margin-top:22px; }
+
+/* phone polish + smoothness */
+html { -webkit-tap-highlight-color:transparent; text-size-adjust:100%; }
+html, body { overflow-x:clip; } /* stray floating art never makes the page wobble sideways; clip (not hidden) keeps the sticky scroll section working */
+.rv-pin { height:100vh; height:100svh; } /* svh: no jump when the phone's address bar shows/hides */
+.fl svg, .slide.art .hfl svg { will-change:transform; backface-visibility:hidden; }
+.supply > * { min-width:0; }
+@media (max-width:640px) {
+  section:not(.reveal):not(.shop):not(:has(.news)) > .wrap, #app > .wrap.pp, body > main:not(#app) { padding:26px 14px; width:calc(100% - 20px); border-radius:26px; }
+  body > .wrap:has(> nav) { width:calc(100% - 20px); padding:0 16px; }
+  .hero h1 { font-size:clamp(38px, 11vw, 54px); }
+  .slide-wrap { aspect-ratio:4/5; }
+  .slide { padding:22px 14px 14px; }
+  .slide h2 { font-size:28px; margin:10px 0 6px; }
+  .slide .pill { font-size:10px; }
+  .slide.art .hfl { transform:scale(.7) !important; }
+  .supply { gap:6px; }
+  .sup { padding:16px 3px 12px; border-radius:14px; }
+  .sup .thumb { width:54px; height:54px; padding-bottom:6px; }
+  .sup .thumb svg { width:15px; height:24px; }
+  .sup b { font-size:14px; }
+  .sup small { font-size:10.5px; }
+  .sup .price { font-size:19px; letter-spacing:-.5px; }
+  .sup .price small { font-size:10px; }
+  .sup .badge { font-size:9.5px; padding:2px 7px; }
+  .shop-card { padding:22px 12px; }
+  .tab { padding:6px 14px 6px 8px; font-size:14px; }
+}
