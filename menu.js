@@ -28,7 +28,7 @@
   <div class="mm-rows">
     ${row('shop.html', 'Shop all', '')}
     ${row('index.html#reviews', 'Reviews', '<i class="mm-stars" aria-label="5 stars">★★★★★</i>')}
-    ${row('index.html#how', 'How it works', 'Peel · place · melt')}
+    ${row('index.html#how', 'How it works', '3 steps, no water')}
     ${row('account.html', 'Account', 'Login / manage')}
   </div>
   <div class="mm-foot">

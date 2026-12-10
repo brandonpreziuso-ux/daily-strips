@@ -14,16 +14,16 @@ function heroFloats() {
   }).join('');
 }
 const COPY = {
-  energy: { head:'Fast energy.<br>Zero cans.', tag:'Skip the coffee run.', lede:'Energy, minus the can. Peel, place, melt.', chips:['⚡ Fast-acting','✦ No jitters','◎ Zero sugar','✕ No water needed'],
+  energy: { head:'Fast energy.<br>Zero cans.', tag:'Skip the coffee run.', lede:'Energy, minus the can.', how:'Easier than a can.', chips:['⚡ Fast-acting','✦ No jitters','◎ Zero sugar','✕ No water needed'],
     bul:['Get through the 3pm slump without another coffee','Smooth focus, no crash or jitters','Caffeine + L-Theanine, a classic smooth-energy pair','Melts on your tongue in seconds, no water'],
     who:['Early starts and long shifts','Students and late study nights','Pre-workout without the sugar','Anyone over chugging cans'] },
-  sleep:  { head:'Deep sleep.<br>Zero pills.', tag:'Lights out, faster.', lede:'Sleep support, minus the pills. Peel, place, melt.', chips:['☾ Fall asleep easier','✦ Wake up fresh','◎ Non-habit forming','✕ No water needed'],
+  sleep:  { head:'Deep sleep.<br>Zero pills.', tag:'Lights out, faster.', lede:'Sleep support, minus the pills.', chips:['☾ Fall asleep easier','✦ Wake up fresh','◎ Non-habit forming','✕ No water needed'],
     bul:['Fall asleep easier, without lying there scrolling','Wake up feeling fresh, not groggy','Melatonin + magnesium for your natural wind-down','Melts in seconds, no glass of water at 11pm'],
     who:['Racing minds at bedtime','Travel and jet lag','Shift workers','Anyone who hates swallowing pills'] },
-  health: { head:'Daily vitamins.<br>Zero pills.', tag:'Your multi, simplified.', lede:'Your daily multivitamin, minus the big pills. Peel, place, melt.', chips:['✚ Daily essentials','✦ Immune support','◎ No big pills','✕ No water needed'],
+  health: { head:'Daily vitamins.<br>Zero pills.', tag:'Your multi, simplified.', lede:'Your daily multivitamin, minus the big pills.', chips:['✚ Daily essentials','✦ Immune support','◎ No big pills','✕ No water needed'],
     bul:['Cover your daily basics in 3 seconds','Support your immune system all year','D3, B12, C and zinc in one strip','No horse pills, no aftertaste, no water'],
     who:['Busy people who forget vitamins','Anyone who gags on big pills','Desk, gym and travel bags','Building a simple daily habit'] },
-  beauty: { head:'Glow up.<br>Zero gummies.', tag:'Beauty from within.', lede:'Beauty support, minus the sugar. Peel, place, melt.', chips:['✦ Hair, skin, nails','◎ Daily ritual','❀ Vegan friendly','✕ No water needed'],
+  beauty: { head:'Glow up.<br>Zero gummies.', tag:'Beauty from within.', lede:'Beauty support, minus the sugar.', chips:['✦ Hair, skin, nails','◎ Daily ritual','❀ Vegan friendly','✕ No water needed'],
     bul:['Support hair, skin and nails from within','A 3-second glow ritual you will actually keep','Biotin, collagen and vitamin C in one strip','Zero sugar, unlike most beauty gummies'],
     who:['Hair, skin and nail goals','Swapping sugary gummies','Simple morning routines','Anyone who forgets capsules'] }
 }[key];
@@ -57,7 +57,6 @@ document.getElementById('app').innerHTML = `
             <div class="hs-packs" aria-hidden="true">${[-1, 0, 1].map(o => `<div class="hs-pk" style="--o:${o}">${packet(key)}</div>`).join('')}</div>
             <div class="shadowed" id="heroBox">${box3d(key, 190)}</div>
           </div>
-          <span class="hs-call c1">No<br><b>water</b></span>
           <span class="hs-call c2"><b>30</b><br>strips</span>
           <span class="hs-call c3"><b>0g</b><br>sugar</span>
           <div class="hs-rate"><span class="stars">★★★★★</span> 4.8/5</div>
@@ -123,7 +122,7 @@ document.getElementById('app').innerHTML = `
 <section style="padding-top:0">
   <div class="wrap edu">
     <span class="pill">How it works</span>
-    <h2>Peel. Place. Melt.</h2>
+    <h2>${COPY.how || 'Easier than a pill.'}</h2>
     <p class="sub">A thin film that dissolves on your tongue, so you skip the pill and the water.</p>
     <div class="step-list edu-steps"><div><span>1</span><p><b>Peel</b>One strip from the wallet-sized pack.</p></div><div><span>2</span><p><b>Place</b>On your tongue. No water, no chewing.</p></div><div><span>3</span><p><b>Melt</b>Gone in under 30 seconds. Ingredients start absorbing in your mouth.*</p></div></div>
 
