@@ -4,23 +4,27 @@ const P = {
   energy: { name:'Energy', title:'Energy in a flash', bg:'#FF5A1F', side:'#CF3B07', top:'#FFB800', ink:'#fff', page:'#FFDB94', short:'Caffeine · B12 · L-Theanine',
     desc:'A clean, fast lift without the crash or the can. Pop one before work, the gym or a long drive.',
 
+    dir:'Adults: place 1 strip on the tongue and let it dissolve. Take 1 to 2 strips a day.',
     benefits:['Fast-acting lift','Smooth, no jitters','Zero sugar'],
-    ingr:[['Caffeine','Natural energy to wake you up'],['L-Theanine','Smooths out the caffeine kick'],['Vitamin B12','Supports normal energy metabolism']] },
+    ingr:[['Caffeine','Natural energy to wake you up','50 mg'],['L-Theanine','Smooths out the caffeine kick','50 mg'],['Vitamin B12','Supports normal energy metabolism','500 mcg']] },
   sleep: { name:'Sleep', title:'Sleep, sorted', bg:'#2C18D2', side:'#1D0F97', top:'#AD85FF', ink:'#170B6F', page:'#D9C5FF', short:'Melatonin · L-Theanine · B6',
     desc:'Calming ingredients to help you unwind and drift off. Take one 30 minutes before bed.',
 
+    dir:'Adults: place 1 strip on the tongue 30 minutes before bed and let it dissolve.',
     benefits:['Fall asleep easier','Wake up refreshed','Non-habit forming'],
-    ingr:[['Melatonin','Supports your natural sleep cycle'],['L-Theanine','Promotes calm and relaxation'],['Vitamin B6','Supports normal nervous system function']] },
+    ingr:[['Melatonin','Supports your natural sleep cycle','1 mg'],['L-Theanine','Promotes calm and relaxation','50 mg'],['Vitamin B6','Supports normal nervous system function','1 mg']] },
   health: { name:'Health', title:'Your daily basics', bg:'#00B3A4', side:'#00857A', top:'#C6FF3D', ink:'#fff', page:'#E1FFA1', short:'Vitamin D3 · K2 · C · Zinc',
     desc:'Your everyday multivitamin in one strip. No big pills, no water. Take one each morning.',
 
+    dir:'Adults: place 1 strip on the tongue once a day and let it dissolve.',
     benefits:['Daily essentials','Immune support','No big pills'],
-    ingr:[['Vitamin D3','Supports bones and immunity'],['Vitamin C','Supports the immune system'],['Zinc','Supports normal immune function'],['Vitamin B12','Supports normal energy metabolism'],['Folate','Supports normal cell function'],['Vitamin K2','Works with D3 for healthy bones'],['Selenium','An antioxidant mineral for immune health']] },
+    ingr:[['Vitamin D3','Supports bones and immunity','25 mcg (1000 IU)'],['Vitamin C','Supports the immune system','30 mg'],['Zinc','Supports normal immune function','5 mg'],['Vitamin B12','Supports normal energy metabolism','500 mcg'],['Folate','Supports normal cell function','200 mcg'],['Vitamin K2','Works with D3 for healthy bones','50 mcg'],['Selenium','An antioxidant mineral for immune health','50 mcg']] },
   beauty: { name:'Beauty', title:'Glow from within', bg:'#FF4F8B', side:'#E61A62', top:'#FFB3CC', ink:'#fff', page:'#FFD2E1', short:'Biotin · Zinc · Vitamin C',
     desc:'Beauty support from within for hair, skin and nails. One strip a day, part of your routine.',
 
+    dir:'Adults: place 1 strip on the tongue once a day and let it dissolve.',
     benefits:['Hair, skin and nails','Daily glow ritual','Vegan friendly'],
-    ingr:[['Biotin','Supports healthy hair and nails'],['Zinc','Supports normal skin, hair and nails'],['Vitamin C','Supports your body\'s own collagen formation'],['Vitamin E','An antioxidant vitamin'],['Selenium','Supports normal hair and nails']] }
+    ingr:[['Biotin','Supports healthy hair and nails','5000 mcg'],['Zinc','Supports normal skin, hair and nails','5 mg'],['Vitamin C','Supports your body\'s own collagen formation','30 mg'],['Vitamin E','An antioxidant vitamin','10 mg'],['Selenium','Supports normal hair and nails','50 mcg']] }
 };
 
 

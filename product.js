@@ -76,9 +76,20 @@ document.getElementById('app').innerHTML = `
           <h2>Less waiting.<br>Less hassle.</h2>
           <div class="step-list"><div><span>✓</span>Melts in under 30 seconds</div><div><span>✓</span>No water, no swallowing</div><div><span>✓</span>Starts absorbing in your mouth*</div></div>
         </div>
+        <div class="slide" style="background:${p.page}">
+          <div class="label-back">
+            <b class="lb-name">Daily Strips ${p.name}</b>
+            <div class="lb-h"><span>Medicinal ingredients</span><span>Per strip</span></div>
+            ${p.ingr.map(([n, , d]) => `<div class="lb-row"><span>${n}</span><span>${d}</span></div>`).join('')}
+            <p><b>Non-medicinal ingredients:</b> pullulan (plant-based film), natural flavour, plant-based sweetener.</p>
+            <p><b>Directions:</b> ${p.dir}</p>
+            <p class="lb-foot">30 strips · 0g sugar · Vegan</p>
+          </div>
+          <small class="lb-note">Formula in final testing. Doses may change before launch.</small>
+        </div>
       </div>
     </div>
-    <div class="thumbs" id="dots">${['The box', 'Ingredients', 'How to use', 'Vs pills'].map((t, i) => `<button type="button" data-i="${i}">${t}</button>`).join('')}</div>
+    <div class="thumbs" id="dots">${['The box', 'Ingredients', 'How to use', 'Vs pills', 'Label'].map((t, i) => `<button type="button" data-i="${i}">${t}</button>`).join('')}</div>
   </div>
 
   <form class="buy" id="buy">
