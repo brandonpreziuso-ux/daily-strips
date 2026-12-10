@@ -18,13 +18,13 @@ const COPY = {
     bul:['Get through the 3pm slump without another coffee','Smooth focus, no crash or jitters','Caffeine + L-Theanine, a classic smooth-energy pair','Melts on your tongue in seconds, no water'],
     who:['Early starts and long shifts','Students and late study nights','Pre-workout without the sugar','Anyone over chugging cans'] },
   sleep:  { head:'Deep sleep.<br>Zero pills.', tag:'Lights out, faster.', lede:'Sleep support, minus the pills.', chips:['☾ Fall asleep easier','✦ Wake up fresh','◎ Non-habit forming','✕ No water needed'],
-    bul:['Fall asleep easier, without lying there scrolling','Wake up feeling fresh, not groggy','Melatonin + magnesium for your natural wind-down','Melts in seconds, no glass of water at 11pm'],
+    bul:['Fall asleep easier, without lying there scrolling','Wake up feeling fresh, not groggy','Melatonin + L-theanine for your natural wind-down','Melts in seconds, no glass of water at 11pm'],
     who:['Racing minds at bedtime','Travel and jet lag','Shift workers','Anyone who hates swallowing pills'] },
   health: { head:'Daily vitamins.<br>Zero pills.', tag:'Your multi, simplified.', lede:'Your daily multivitamin, minus the big pills.', chips:['✚ Daily essentials','✦ Immune support','◎ No big pills','✕ No water needed'],
     bul:['Cover your daily basics in 3 seconds','Support your immune system all year','D3, B12, C and zinc in one strip','No horse pills, no aftertaste, no water'],
     who:['Busy people who forget vitamins','Anyone who gags on big pills','Desk, gym and travel bags','Building a simple daily habit'] },
   beauty: { head:'Glow up.<br>Zero gummies.', tag:'Beauty from within.', lede:'Beauty support, minus the sugar.', chips:['✦ Hair, skin, nails','◎ Daily ritual','❀ Vegan friendly','✕ No water needed'],
-    bul:['Support hair, skin and nails from within','A 3-second glow ritual you will actually keep','Biotin, collagen and vitamin C in one strip','Zero sugar, unlike most beauty gummies'],
+    bul:['Support hair, skin and nails from within','A 3-second glow ritual you will actually keep','Biotin, zinc and vitamin C in one strip','Zero sugar, unlike most beauty gummies'],
     who:['Hair, skin and nail goals','Swapping sugary gummies','Simple morning routines','Anyone who forgets capsules'] }
 }[key];
 

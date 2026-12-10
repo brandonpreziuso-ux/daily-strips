@@ -5,22 +5,22 @@ const P = {
     desc:'A clean, fast lift without the crash or the can. Pop one before work, the gym or a long drive.',
 
     benefits:['Fast-acting lift','Smooth, no jitters','Zero sugar'],
-    ingr:[['Caffeine','Natural energy to wake you up'],['L-Theanine','Smooths out the caffeine kick'],['Vitamin B12','Supports normal energy metabolism'],['Vitamin B6','Helps reduce tiredness'],['Niacin (B3)','Supports energy release from food'],['Panax Ginseng','A traditional energy botanical']] },
-  sleep: { name:'Sleep', title:'Sleep, sorted', bg:'#2C18D2', side:'#1D0F97', top:'#AD85FF', ink:'#170B6F', page:'#D9C5FF', short:'Melatonin · Magnesium · L-Theanine',
+    ingr:[['Caffeine','Natural energy to wake you up'],['L-Theanine','Smooths out the caffeine kick'],['Vitamin B12','Supports normal energy metabolism']] },
+  sleep: { name:'Sleep', title:'Sleep, sorted', bg:'#2C18D2', side:'#1D0F97', top:'#AD85FF', ink:'#170B6F', page:'#D9C5FF', short:'Melatonin · L-Theanine · B6',
     desc:'Calming ingredients to help you unwind and drift off. Take one 30 minutes before bed.',
 
     benefits:['Fall asleep easier','Wake up refreshed','Non-habit forming'],
-    ingr:[['Melatonin','Supports your natural sleep cycle'],['Magnesium Glycinate','Helps muscles and mind relax'],['L-Theanine','Promotes calm and relaxation'],['GABA','A calming amino acid'],['Chamomile','A classic bedtime botanical'],['Vitamin B6','Supports normal nervous system function']] },
-  health: { name:'Health', title:'Your daily basics', bg:'#00B3A4', side:'#00857A', top:'#C6FF3D', ink:'#fff', page:'#E1FFA1', short:'Vitamin D3 · B12 · C · Zinc',
+    ingr:[['Melatonin','Supports your natural sleep cycle'],['L-Theanine','Promotes calm and relaxation'],['Vitamin B6','Supports normal nervous system function']] },
+  health: { name:'Health', title:'Your daily basics', bg:'#00B3A4', side:'#00857A', top:'#C6FF3D', ink:'#fff', page:'#E1FFA1', short:'Vitamin D3 · K2 · C · Zinc',
     desc:'Your everyday multivitamin in one strip. No big pills, no water. Take one each morning.',
 
     benefits:['Daily essentials','Immune support','No big pills'],
-    ingr:[['Vitamin D3','Supports bones and immunity'],['Vitamin C','Supports the immune system'],['Zinc','Supports normal immune function'],['Vitamin B12','Supports normal energy metabolism'],['Folate','Supports normal cell function'],['Vitamin A','Supports normal vision and skin']] },
-  beauty: { name:'Beauty', title:'Glow from within', bg:'#FF4F8B', side:'#E61A62', top:'#FFB3CC', ink:'#fff', page:'#FFD2E1', short:'Biotin · Collagen · Vitamin C',
+    ingr:[['Vitamin D3','Supports bones and immunity'],['Vitamin C','Supports the immune system'],['Zinc','Supports normal immune function'],['Vitamin B12','Supports normal energy metabolism'],['Folate','Supports normal cell function'],['Vitamin K2','Works with D3 for healthy bones'],['Selenium','An antioxidant mineral for immune health']] },
+  beauty: { name:'Beauty', title:'Glow from within', bg:'#FF4F8B', side:'#E61A62', top:'#FFB3CC', ink:'#fff', page:'#FFD2E1', short:'Biotin · Zinc · Vitamin C',
     desc:'Beauty support from within for hair, skin and nails. One strip a day, part of your routine.',
 
     benefits:['Hair, skin and nails','Daily glow ritual','Vegan friendly'],
-    ingr:[['Biotin','Supports healthy hair and nails'],['Vitamin C','Supports normal collagen formation'],['Collagen Peptides','Popular for skin elasticity'],['Hyaluronic Acid','Popular for skin hydration'],['Glutathione','An antioxidant for skin glow'],['Vitamin E','An antioxidant vitamin']] }
+    ingr:[['Biotin','Supports healthy hair and nails'],['Zinc','Supports normal skin, hair and nails'],['Vitamin C','Supports your body\'s own collagen formation'],['Vitamin E','An antioxidant vitamin'],['Selenium','Supports normal hair and nails']] }
 };
 
 
