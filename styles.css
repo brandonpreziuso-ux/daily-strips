@@ -737,11 +737,11 @@ body.plain-bg { background:var(--cream) !important; }
 .hs-pk svg { width:100%; height:100%; display:block; }
 @keyframes hsPk { to { translate:0 -10px; } }
 .hero-shot #heroBox { position:relative; z-index:2; filter:drop-shadow(0 26px 24px rgba(20,16,43,.4)); }
-.hs-call { position:absolute !important; z-index:3; display:grid; place-items:center; text-align:center; width:84px; height:84px; border-radius:50%; background:var(--ink); color:#fff; font:700 11px/1.1 'DM Sans', sans-serif; text-transform:uppercase; letter-spacing:.5px; border:3px solid #fff; box-shadow:0 5px 0 rgba(20,16,43,.25); }
+.hs-call { position:absolute !important; z-index:3; display:grid; place-items:center; align-content:center; gap:3px; text-align:center; width:84px; height:84px; border-radius:50%; background:var(--ink); color:#fff; font:700 11px/1.1 'DM Sans', sans-serif; text-transform:uppercase; letter-spacing:.5px; border:3px solid #fff; box-shadow:0 5px 0 rgba(20,16,43,.25); }
 .hs-call b { font:800 20px/1 'Bricolage Grotesque', 'DM Sans', sans-serif; text-transform:none; letter-spacing:-.02em; }
 .hs-call.c1 { left:7%; top:40%; transform:rotate(-10deg); background:var(--pc); font-size:10px; } .hs-call.c1 b { font-size:16px; }
 .hs-call.c2 { right:7%; top:34%; transform:rotate(9deg); }
-.hs-call.c3 { right:11%; bottom:16%; transform:rotate(-6deg); background:#fff; color:var(--ink); border-color:var(--ink); }
+.hs-call.c3 { left:11%; bottom:16%; transform:rotate(-9deg); background:#fff; color:var(--ink); border-color:var(--ink); }
 .hs-rate { position:absolute !important; left:50%; bottom:5%; transform:translateX(-50%); z-index:3; background:#fff; border:2.5px solid var(--ink); border-radius:999px; padding:6px 16px; font:800 14px/1 'DM Sans', sans-serif; white-space:nowrap; box-shadow:0 4px 0 var(--ink); }
 .hs-rate .stars { color:#FFB800; -webkit-text-stroke:.6px var(--ink); letter-spacing:1px; }
 @media (max-width:700px) {
@@ -756,7 +756,7 @@ body.plain-bg { background:var(--cream) !important; }
 .hs-stage { margin-top:64px; }
 .hs-call.c1 { left:6%; top:24%; font-size:11px; } .hs-call.c1 b { font-size:18px; }
 .hs-call.c2 { right:6%; top:22%; }
-.hs-call.c3 { right:7%; bottom:20%; }
+.hs-call.c3 { left:6%; bottom:22%; }
 @media (max-width:700px) { .hs-logo svg { height:60px; } .hs-stage { margin-top:34px; } .hs-call.c1 b { font-size:14px; } }
 .sup .perday em { display:block; }
 
